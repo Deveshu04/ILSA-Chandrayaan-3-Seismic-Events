@@ -1,0 +1,690 @@
+{
+ "catalogue": {
+  "APXS": {
+   "outside the public data": 5,
+   "no signal found": 3,
+   "same signal as another entry": 0,
+   "instrument effect": 0,
+   "at the time of a logged operation": 0,
+   "unexplained signal": 0,
+   "mission activity": 30,
+   "All": 38
+  },
+  "ChaSTE": {
+   "outside the public data": 0,
+   "no signal found": 0,
+   "same signal as another entry": 0,
+   "instrument effect": 0,
+   "at the time of a logged operation": 0,
+   "unexplained signal": 0,
+   "mission activity": 21,
+   "All": 21
+  },
+  "LP deployment": {
+   "outside the public data": 0,
+   "no signal found": 1,
+   "same signal as another entry": 0,
+   "instrument effect": 0,
+   "at the time of a logged operation": 0,
+   "unexplained signal": 0,
+   "mission activity": 0,
+   "All": 1
+  },
+  "Rover mobility": {
+   "outside the public data": 12,
+   "no signal found": 1,
+   "same signal as another entry": 1,
+   "instrument effect": 0,
+   "at the time of a logged operation": 0,
+   "unexplained signal": 0,
+   "mission activity": 48,
+   "All": 62
+  },
+  "Uncorrelated": {
+   "outside the public data": 19,
+   "no signal found": 17,
+   "same signal as another entry": 2,
+   "instrument effect": 12,
+   "at the time of a logged operation": 3,
+   "unexplained signal": 61,
+   "mission activity": 0,
+   "All": 114
+  },
+  "All": {
+   "outside the public data": 36,
+   "no signal found": 22,
+   "same signal as another entry": 3,
+   "instrument effect": 12,
+   "at the time of a logged operation": 3,
+   "unexplained signal": 61,
+   "mission activity": 99,
+   "All": 236
+  }
+ },
+ "commands": {
+  "count": 8,
+  "steps_near": 11,
+  "candidates_near": 7
+ },
+ "chance_matches_percent": {
+  "('-5 to +5 s', 0)": {
+   "random moments": 3.13,
+   "APXS": 72.73,
+   "ChaSTE": 90.48,
+   "Rover mobility": 66.0,
+   "Uncorrelated": 69.47
+  },
+  "('-5 to +5 s', 15)": {
+   "random moments": 1.9,
+   "APXS": 57.58,
+   "ChaSTE": 90.48,
+   "Rover mobility": 62.0,
+   "Uncorrelated": 65.26
+  },
+  "('-5 to +5 s', 20)": {
+   "random moments": 0.86,
+   "APXS": 39.39,
+   "ChaSTE": 90.48,
+   "Rover mobility": 58.0,
+   "Uncorrelated": 46.32
+  },
+  "('-5 to +5 s', 25)": {
+   "random moments": 0.52,
+   "APXS": 33.33,
+   "ChaSTE": 85.71,
+   "Rover mobility": 50.0,
+   "Uncorrelated": 36.84
+  },
+  "('-5 to +5 s', 30)": {
+   "random moments": 0.36,
+   "APXS": 12.12,
+   "ChaSTE": 57.14,
+   "Rover mobility": 42.0,
+   "Uncorrelated": 25.26
+  },
+  "('-90 to +180 s', 0)": {
+   "random moments": 40.65,
+   "APXS": 90.91,
+   "ChaSTE": 100.0,
+   "Rover mobility": 88.0,
+   "Uncorrelated": 81.05
+  },
+  "('-90 to +180 s', 15)": {
+   "random moments": 28.26,
+   "APXS": 90.91,
+   "ChaSTE": 100.0,
+   "Rover mobility": 84.0,
+   "Uncorrelated": 75.79
+  },
+  "('-90 to +180 s', 20)": {
+   "random moments": 14.75,
+   "APXS": 78.79,
+   "ChaSTE": 100.0,
+   "Rover mobility": 76.0,
+   "Uncorrelated": 56.84
+  },
+  "('-90 to +180 s', 25)": {
+   "random moments": 8.46,
+   "APXS": 63.64,
+   "ChaSTE": 100.0,
+   "Rover mobility": 60.0,
+   "Uncorrelated": 46.32
+  },
+  "('-90 to +180 s', 30)": {
+   "random moments": 5.75,
+   "APXS": 30.3,
+   "ChaSTE": 100.0,
+   "Rover mobility": 48.0,
+   "Uncorrelated": 31.58
+  }
+ },
+ "random_near_step": 0.0284,
+ "group_stability": {
+  "full": {
+   "2": 0.494,
+   "3": 0.407,
+   "4": 0.452,
+   "5": 0.421,
+   "6": 0.47
+  },
+  "diag": {
+   "2": 0.72,
+   "3": 0.534,
+   "4": 0.472,
+   "5": 0.463,
+   "6": 0.488
+  }
+ },
+ "group_bic": [
+  {
+   "covariance": "full",
+   "groups": 1,
+   "bic": 1566.8,
+   "free parameters": 54
+  },
+  {
+   "covariance": "full",
+   "groups": 2,
+   "bic": 1527.1,
+   "free parameters": 109
+  },
+  {
+   "covariance": "full",
+   "groups": 3,
+   "bic": 1523.7,
+   "free parameters": 164
+  },
+  {
+   "covariance": "full",
+   "groups": 4,
+   "bic": 1591.0,
+   "free parameters": 219
+  },
+  {
+   "covariance": "full",
+   "groups": 5,
+   "bic": 1619.1,
+   "free parameters": 274
+  },
+  {
+   "covariance": "full",
+   "groups": 6,
+   "bic": 1663.1,
+   "free parameters": 329
+  },
+  {
+   "covariance": "full",
+   "groups": 7,
+   "bic": 1752.0,
+   "free parameters": 384
+  },
+  {
+   "covariance": "full",
+   "groups": 8,
+   "bic": 1883.4,
+   "free parameters": 439
+  },
+  {
+   "covariance": "diag",
+   "groups": 1,
+   "bic": 1995.6,
+   "free parameters": 18
+  },
+  {
+   "covariance": "diag",
+   "groups": 2,
+   "bic": 1747.5,
+   "free parameters": 37
+  },
+  {
+   "covariance": "diag",
+   "groups": 3,
+   "bic": 1721.2,
+   "free parameters": 56
+  },
+  {
+   "covariance": "diag",
+   "groups": 4,
+   "bic": 1588.8,
+   "free parameters": 75
+  },
+  {
+   "covariance": "diag",
+   "groups": 5,
+   "bic": 1546.7,
+   "free parameters": 94
+  },
+  {
+   "covariance": "diag",
+   "groups": 6,
+   "bic": 1615.0,
+   "free parameters": 113
+  },
+  {
+   "covariance": "diag",
+   "groups": 7,
+   "bic": 1557.8,
+   "free parameters": 132
+  },
+  {
+   "covariance": "diag",
+   "groups": 8,
+   "bic": 1535.0,
+   "free parameters": 151
+  },
+  {
+   "covariance": "spherical",
+   "groups": 1,
+   "bic": 2024.3,
+   "free parameters": 10
+  },
+  {
+   "covariance": "spherical",
+   "groups": 2,
+   "bic": 1845.4,
+   "free parameters": 21
+  },
+  {
+   "covariance": "spherical",
+   "groups": 3,
+   "bic": 1785.8,
+   "free parameters": 32
+  },
+  {
+   "covariance": "spherical",
+   "groups": 4,
+   "bic": 1729.1,
+   "free parameters": 43
+  },
+  {
+   "covariance": "spherical",
+   "groups": 5,
+   "bic": 1707.2,
+   "free parameters": 54
+  },
+  {
+   "covariance": "spherical",
+   "groups": 6,
+   "bic": 1686.0,
+   "free parameters": 65
+  },
+  {
+   "covariance": "spherical",
+   "groups": 7,
+   "bic": 1671.7,
+   "free parameters": 76
+  },
+  {
+   "covariance": "spherical",
+   "groups": 8,
+   "bic": 1618.3,
+   "free parameters": 87
+  }
+ ],
+ "novelty_limit": 2.040156149332395,
+ "unlike_known": 36,
+ "apxs_minutes": [
+  10.88125,
+  8.408916668097179
+ ],
+ "clock_tests": [
+  {
+   "class": "Rover mobility",
+   "events": 50,
+   "clock": "APXS arm time, 2 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 1.578,
+   "p-value": 1.0
+  },
+  {
+   "class": "Rover mobility",
+   "events": 50,
+   "clock": "inside APXS session",
+   "matched": 1,
+   "observed %": 2.0,
+   "expected by chance %": 20.1072,
+   "p-value": 0.9998
+  },
+  {
+   "class": "Rover mobility",
+   "events": 50,
+   "clock": "ChaSTE stroke, 30 s",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 0.9952,
+   "p-value": 1.0
+  },
+  {
+   "class": "Rover mobility",
+   "events": 50,
+   "clock": "LIBS operation, 2 min",
+   "matched": 2,
+   "observed %": 4.0,
+   "expected by chance %": 0.9996,
+   "p-value": 0.08858
+  },
+  {
+   "class": "Rover mobility",
+   "events": 50,
+   "clock": "LIBS operation, 15 min",
+   "matched": 11,
+   "observed %": 22.0,
+   "expected by chance %": 7.3616,
+   "p-value": 0.0072
+  },
+  {
+   "class": "APXS",
+   "events": 33,
+   "clock": "APXS arm time, 2 min",
+   "matched": 30,
+   "observed %": 90.90909,
+   "expected by chance %": 1.54303,
+   "p-value": 0.0002
+  },
+  {
+   "class": "APXS",
+   "events": 33,
+   "clock": "inside APXS session",
+   "matched": 30,
+   "observed %": 90.90909,
+   "expected by chance %": 19.9497,
+   "p-value": 0.0002
+  },
+  {
+   "class": "APXS",
+   "events": 33,
+   "clock": "ChaSTE stroke, 30 s",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 0.96909,
+   "p-value": 1.0
+  },
+  {
+   "class": "APXS",
+   "events": 33,
+   "clock": "LIBS operation, 2 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 1.0303,
+   "p-value": 1.0
+  },
+  {
+   "class": "APXS",
+   "events": 33,
+   "clock": "LIBS operation, 15 min",
+   "matched": 9,
+   "observed %": 27.27273,
+   "expected by chance %": 7.40606,
+   "p-value": 0.0024
+  },
+  {
+   "class": "APXS",
+   "events": 33,
+   "clock": "ISRO rover start, 5 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 4.87455,
+   "p-value": 1.0
+  },
+  {
+   "class": "ChaSTE",
+   "events": 21,
+   "clock": "APXS arm time, 2 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 1.5181,
+   "p-value": 1.0
+  },
+  {
+   "class": "ChaSTE",
+   "events": 21,
+   "clock": "inside APXS session",
+   "matched": 2,
+   "observed %": 9.52381,
+   "expected by chance %": 19.39905,
+   "p-value": 0.44571
+  },
+  {
+   "class": "ChaSTE",
+   "events": 21,
+   "clock": "ChaSTE stroke, 30 s",
+   "matched": 21,
+   "observed %": 100.0,
+   "expected by chance %": 0.85429,
+   "p-value": 0.0002
+  },
+  {
+   "class": "ChaSTE",
+   "events": 21,
+   "clock": "LIBS operation, 2 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 1.01714,
+   "p-value": 1.0
+  },
+  {
+   "class": "ChaSTE",
+   "events": 21,
+   "clock": "LIBS operation, 15 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 7.43143,
+   "p-value": 1.0
+  },
+  {
+   "class": "ChaSTE",
+   "events": 21,
+   "clock": "ISRO rover start, 5 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 4.94286,
+   "p-value": 1.0
+  },
+  {
+   "class": "Uncorrelated",
+   "events": 95,
+   "clock": "APXS arm time, 2 min",
+   "matched": 3,
+   "observed %": 3.15789,
+   "expected by chance %": 1.53242,
+   "p-value": 0.18636
+  },
+  {
+   "class": "Uncorrelated",
+   "events": 95,
+   "clock": "inside APXS session",
+   "matched": 14,
+   "observed %": 14.73684,
+   "expected by chance %": 20.09389,
+   "p-value": 0.76985
+  },
+  {
+   "class": "Uncorrelated",
+   "events": 95,
+   "clock": "ChaSTE stroke, 30 s",
+   "matched": 2,
+   "observed %": 2.10526,
+   "expected by chance %": 1.00463,
+   "p-value": 0.24715
+  },
+  {
+   "class": "Uncorrelated",
+   "events": 95,
+   "clock": "LIBS operation, 2 min",
+   "matched": 0,
+   "observed %": 0.0,
+   "expected by chance %": 1.03621,
+   "p-value": 1.0
+  },
+  {
+   "class": "Uncorrelated",
+   "events": 95,
+   "clock": "LIBS operation, 15 min",
+   "matched": 7,
+   "observed %": 7.36842,
+   "expected by chance %": 7.44084,
+   "p-value": 0.5203
+  },
+  {
+   "class": "Uncorrelated",
+   "events": 95,
+   "clock": "ISRO rover start, 5 min",
+   "matched": 2,
+   "observed %": 2.10526,
+   "expected by chance %": 4.94653,
+   "p-value": 0.91262
+  }
+ ],
+ "similarity": [
+  {
+   "band": "1.5 to 20 Hz",
+   "pairs": "uncorrelated with uncorrelated",
+   "number of pairs": 1081,
+   "median similarity": 0.178,
+   "highest": 0.929,
+   "pairs of at least 0.8": 24
+  },
+  {
+   "band": "1.5 to 20 Hz",
+   "pairs": "uncorrelated with known source",
+   "number of pairs": 3713,
+   "median similarity": 0.117,
+   "highest": 0.463,
+   "pairs of at least 0.8": 0
+  },
+  {
+   "band": "10 to 40 Hz",
+   "pairs": "uncorrelated with uncorrelated",
+   "number of pairs": 1081,
+   "median similarity": 0.174,
+   "highest": 0.857,
+   "pairs of at least 0.8": 7
+  },
+  {
+   "band": "10 to 40 Hz",
+   "pairs": "uncorrelated with known source",
+   "number of pairs": 3713,
+   "median similarity": 0.132,
+   "highest": 0.747,
+   "pairs of at least 0.8": 0
+  }
+ ],
+ "families": [
+  {
+   "family": "F1",
+   "events": 8,
+   "first": "2023-08-25 13:54:07",
+   "last": "2023-08-27 10:40:13",
+   "similarity 1.5 to 20 Hz": 0.811,
+   "similarity 10 to 40 Hz": 0.759,
+   "dom_freq": 3.516,
+   "hv_ratio": 0.464,
+   "peak ratio": 3.447
+  },
+  {
+   "family": "F2",
+   "events": 6,
+   "first": "2023-08-26 05:57:08",
+   "last": "2023-08-28 04:49:27",
+   "similarity 1.5 to 20 Hz": 0.8,
+   "similarity 10 to 40 Hz": 0.296,
+   "dom_freq": 5.078,
+   "hv_ratio": 0.585,
+   "peak ratio": 10.189
+  }
+ ],
+ "temperature": [
+  {
+   "recorded hours": 31.267,
+   "events": 13,
+   "events per hour": 0.416
+  },
+  {
+   "recorded hours": 16.283,
+   "events": 3,
+   "events per hour": 0.184
+  },
+  {
+   "recorded hours": 35.483,
+   "events": 24,
+   "events per hour": 0.676
+  },
+  {
+   "recorded hours": 12.717,
+   "events": 9,
+   "events per hour": 0.708
+  },
+  {
+   "recorded hours": 11.533,
+   "events": 5,
+   "events per hour": 0.434
+  },
+  {
+   "recorded hours": 57.017,
+   "events": 5,
+   "events per hour": 0.088
+  }
+ ],
+ "temperature_change": [
+  {
+   "recorded hours": 14.167,
+   "events": 7,
+   "events per hour": 0.494
+  },
+  {
+   "recorded hours": 13.017,
+   "events": 10,
+   "events per hour": 0.768
+  },
+  {
+   "recorded hours": 101.383,
+   "events": 33,
+   "events per hour": 0.325
+  },
+  {
+   "recorded hours": 18.85,
+   "events": 4,
+   "events per hour": 0.212
+  },
+  {
+   "recorded hours": 14.933,
+   "events": 4,
+   "events per hour": 0.268
+  }
+ ],
+ "temperature_tests": [
+  {
+   "quantity": "mean absolute rate of change (\u00b0C per hour)",
+   "observed": 1.9701,
+   "expected by chance": 1.5599,
+   "p-value": 0.1728
+  },
+  {
+   "quantity": "share of events above 45 \u00b0C",
+   "observed": 0.0847,
+   "expected by chance": 0.3468,
+   "p-value": 0.0154
+  }
+ ],
+ "step_calibration": [
+  {
+   "step size (mm/s\u00b2)": 0.0,
+   "count": 20,
+   "median": 0.0,
+   "max": 1.205
+  },
+  {
+   "step size (mm/s\u00b2)": 0.12,
+   "count": 20,
+   "median": 0.0,
+   "max": 1.205
+  },
+  {
+   "step size (mm/s\u00b2)": 0.45,
+   "count": 20,
+   "median": 0.49,
+   "max": 1.71
+  },
+  {
+   "step size (mm/s\u00b2)": 0.7,
+   "count": 20,
+   "median": 0.515,
+   "max": 1.72
+  },
+  {
+   "step size (mm/s\u00b2)": 3.0,
+   "count": 20,
+   "median": 0.61,
+   "max": 1.82
+  }
+ ],
+ "unexplained": {
+  "all": 61,
+  "in_family": 13,
+  "unlike_known": 27,
+  "near_step": 5,
+  "saturated": 1,
+  "snr20": 42
+ }
+}

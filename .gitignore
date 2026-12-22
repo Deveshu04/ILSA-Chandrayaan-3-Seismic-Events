@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.out
+*.blg
+*.toc
+.ipynb_checkpoints/
+chain_state/
+*.parquet
+__pycache__/

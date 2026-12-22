@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+license: MIT
+title: "ILSA: Chandrayaan-3 Seismic Events"
+abstract: >-
+  An independent check of the uncorrelated seismic events recorded by the
+  ILSA seismometer of Chandrayaan-3. It uses public data only: the ILSA
+  recordings and command log, and the operation times of the APXS, ChaSTE
+  and LIBS payloads.
+authors:
+  - family-names: Pathak
+    given-names: Deveshu
+    email: deveshupathak@gmail.com
+date-released: "2026-12-22"
+repository-code: "https://github.com/Deveshu04/ILSA-Chandrayaan-3-Seismic-Events"
+url: "https://github.com/Deveshu04/ILSA-Chandrayaan-3-Seismic-Events"
+keywords:
+  - Chandrayaan-3
+  - ILSA
+  - lunar seismology
+  - moonquakes
+  - planetary science
+  - signal processing

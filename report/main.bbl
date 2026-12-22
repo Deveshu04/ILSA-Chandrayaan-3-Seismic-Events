@@ -1,0 +1,138 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Nakamura et~al.(1982)Nakamura, Latham, and Dorman]{nakamura1982}
+Yosio Nakamura, Gary~V. Latham, and H.~James Dorman.
+\newblock Apollo lunar seismic experiment: Final summary.
+\newblock \emph{Journal of Geophysical Research: Solid Earth}, 87\penalty0
+  (S01), 1982.
+\newblock \doi{10.1029/JB087iS01p0A117}.
+
+\bibitem[Duennebier and Sutton(1974)]{duennebier1974}
+Frederick Duennebier and George~H. Sutton.
+\newblock Thermal moonquakes.
+\newblock \emph{Journal of Geophysical Research}, 79\penalty0 (29):\penalty0
+  4351--4363, 1974.
+\newblock \doi{10.1029/JB079i029p04351}.
+
+\bibitem[Civilini et~al.(2023)Civilini, Weber, and Husker]{civilini2023}
+F.~Civilini, R.~Weber, and A.~Husker.
+\newblock Thermal moonquake characterization and cataloging using
+  frequency-based algorithms and stochastic gradient descent.
+\newblock \emph{Journal of Geophysical Research: Planets}, 128\penalty0
+  (9):\penalty0 e2022JE007704, 2023.
+\newblock \doi{10.1029/2022JE007704}.
+
+\bibitem[Tamama et~al.(2025)Tamama, Civilini, Husker, and Jackson]{tamama2025}
+Y.~Tamama, F.~Civilini, A.~Husker, and J.~M. Jackson.
+\newblock Classifying thermal moonquakes recorded in {Apollo} 17 lunar seismic
+  data using cross-correlation and diurnal temperature variations.
+\newblock \emph{Journal of Geophysical Research: Planets}, 130\penalty0
+  (9):\penalty0 e2024JE008921, 2025.
+\newblock \doi{10.1029/2024JE008921}.
+
+\bibitem[{Laboratory for Electro-Optics Systems}(2024)]{ilsamanual}
+{Laboratory for Electro-Optics Systems}.
+\newblock Instrument for lunar seismic activity studies ({ILSA}): Guide to data
+  users.
+\newblock Technical Report LEOS-PSA-MEMD-CHN3-DOC-24-02-01, ISRO, August 2024.
+\newblock Distributed with the ILSA archive.
+
+\bibitem[Onodera and Kawamura(2025)]{onodera2025}
+Keisuke Onodera and Taichi Kawamura.
+\newblock Analysis of {Chandrayaan-3} lunar seismic data: Performance
+  evaluation and interpretation of potential natural seismic events.
+\newblock \emph{Earth and Space Science}, 12\penalty0 (9):\penalty0
+  e2025EA004307, 2025.
+\newblock \doi{10.1029/2025EA004307}.
+
+\bibitem[{ILSA Payload Team}()]{ilsanote}
+{ILSA Payload Team}.
+\newblock Signal picking up and suggested method for defining an event
+  identification number.
+\newblock ISRO, distributed with the ILSA archive (undated).
+
+\bibitem[Dey et~al.(2026)Dey, Biswas, Sandhu, and Kumar]{dey2026}
+Arghya~Kusum Dey, Rahul Biswas, Kusham Sandhu, and Prakash Kumar.
+\newblock Thermal moonquakes at the lunar south pole: New evidence from
+  {Chandrayaan-3} {ILSA} observations.
+\newblock EGU General Assembly 2026, abstract EGU26-620 (withdrawn after
+  no-show). doi: 10.5194/egusphere-egu26-620, 2026.
+
+\bibitem[Vadawale et~al.(2024)Vadawale, Mithun, Shanmugam,
+  et~al.]{vadawale2024}
+Santosh~V. Vadawale, N.~P.~S. Mithun, M.~Shanmugam, et~al.
+\newblock {Chandrayaan-3} {APXS} elemental abundance measurements at lunar high
+  latitude.
+\newblock \emph{Nature}, 633:\penalty0 327--331, 2024.
+\newblock \doi{10.1038/s41586-024-07870-7}.
+
+\bibitem[Renju et~al.(2025)Renju, Suresh~Raju, and Mishra]{renju2025}
+R.~Renju, C.~Suresh~Raju, and Manoj~Kumar Mishra.
+\newblock High-resolution thermal profiles of lunar regolith over a southern
+  high latitude location using in situ observations from {ChaSTE/Chandrayaan-3}
+  lander.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  538\penalty0 (4):\penalty0 2330--2338, 2025.
+\newblock \doi{10.1093/mnras/staf380}.
+
+\bibitem[Allen(1978)]{allen1978}
+Rex~V. Allen.
+\newblock Automatic earthquake recognition and timing from single traces.
+\newblock \emph{Bulletin of the Seismological Society of America}, 68\penalty0
+  (5):\penalty0 1521--1532, 1978.
+\newblock \doi{10.1785/BSSA0680051521}.
+
+\bibitem[Withers et~al.(1998)Withers, Aster, Young, Beiriger, Harris, Moore,
+  and Trujillo]{withers1998}
+Mitchell Withers, Richard Aster, Christopher Young, Judy Beiriger, Mark Harris,
+  Susan Moore, and Julian Trujillo.
+\newblock A comparison of select trigger algorithms for automated global
+  seismic phase and event detection.
+\newblock \emph{Bulletin of the Seismological Society of America}, 88\penalty0
+  (1):\penalty0 95--106, 1998.
+\newblock \doi{10.1785/BSSA0880010095}.
+
+\bibitem[John et~al.(2020)John, Thamarai, Mehra, Choudhary, Giridhar,
+  Jambhalikar, et~al.]{john2020}
+J.~John, V.~Thamarai, M.~M. Mehra, Teena Choudhary, M.~S. Giridhar, Ashwini
+  Jambhalikar, et~al.
+\newblock Instrument for lunar seismic activity studies on {Chandrayaan-2}
+  lander.
+\newblock \emph{Current Science}, 118\penalty0 (3):\penalty0 376--382, 2020.
+\newblock \doi{10.18520/cs/v118/i3/376-382}.
+
+\bibitem[Scholz et~al.(2020)Scholz, Widmer-Schnidrig, Davis, Lognonn{\'e},
+  Pinot, Garcia, et~al.]{scholz2020}
+John-Robert Scholz, Rudolf Widmer-Schnidrig, Paul Davis, Philippe Lognonn{\'e},
+  Baptiste Pinot, Rapha{\"e}l~F. Garcia, et~al.
+\newblock Detection, analysis, and removal of glitches from {InSight}'s seismic
+  data from {Mars}.
+\newblock \emph{Earth and Space Science}, 7\penalty0 (11):\penalty0
+  e2020EA001317, 2020.
+\newblock \doi{10.1029/2020EA001317}.
+
+\bibitem[Breiman(2001)]{breiman2001}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32, 2001.
+\newblock \doi{10.1023/A:1010933404324}.
+
+\bibitem[Schwarz(1978)]{schwarz1978}
+Gideon Schwarz.
+\newblock Estimating the dimension of a model.
+\newblock \emph{The Annals of Statistics}, 6\penalty0 (2):\penalty0 461--464,
+  1978.
+\newblock \doi{10.1214/aos/1176344136}.
+
+\bibitem[{Indian Space Science Data Centre}(2024)]{pradan}
+{Indian Space Science Data Centre}.
+\newblock {Chandrayaan-3} science data archive ({PRADAN}).
+\newblock ISRO. \url{https://pradan.issdc.gov.in/ch3/}, 2024.
+\newblock Accessed December 2026.
+
+\end{thebibliography}

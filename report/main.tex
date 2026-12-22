@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={What Did Chandrayaan-3's Seismometer Record?},pdfauthor={Deveshu Pathak},pdfsubject={Independent check of the uncorrelated ILSA events},pdfkeywords={Chandrayaan-3, ILSA, lunar seismology, moonquakes}}
+\graphicspath{{figures/}}
+\sisetup{per-mode=symbol}
+\newcommand{\ms}{\si{\milli\metre\per\second\squared}}
+\input{numbers}
+
+\title{What Did Chandrayaan-3's Seismometer Record?\\[4pt]
+\large An Independent Check of the Uncorrelated ILSA Events Using Instrument Logs, Payload Clocks and Waveform Similarity}
+\author{Deveshu Pathak\\ \small\href{mailto:deveshupathak@gmail.com}{deveshupathak@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The Instrument for Lunar Seismic Activity (ILSA) on Chandrayaan-3 recorded ground acceleration at \ang{69.37}\,S on the Moon in August and September 2023. The event list released with the data contains \nUncListed{} signals that its authors could not link to mission activity. A later study found most of them similar in frequency to mission signals or to resonances of the lander and rover. This report tests the same events with evidence that does not depend on frequency. I use the full public archive (157 hours), the command log of ILSA, and the operation times stored in the archives of three other payloads. Three results stand out. First, many strong signals are not seismic: the \nCandCommand{} strongest signals missing from the list coincide with commanded offset or gain changes, the data contain \nSteps{} sudden level steps, and \nVerInstr{} listed uncorrelated events coincide with a step or command and contain less than one second of shaking. Second, the uncorrelated events do not follow the payload clocks. All \nChasteData{} events of the thermal probe and \nClkApxsArmObs\% of the APXS events match their own clocks (the APXS arm times were learned from these events), but only \nClkUncArmObs\% of the uncorrelated events fall at APXS arm times, against \nClkUncArmExp\% expected by chance. Third, some uncorrelated events repeat: \nFamOneN{} events over two days share very similar three-axis waveforms, and none resembles a known source. After all checks, \nVerUnex{} events remain unexplained. The data fit repeated slip in the ground or in the lander itself, and do not show that any event is a natural moonquake.
+\end{abstract}
+
+\section{Introduction}
+
+The Apollo seismometers recorded deep and shallow moonquakes, meteoroid impacts and thermal moonquakes between 1969 and 1977 \citep{nakamura1982}. Thermal moonquakes are small local events that repeat with nearly the same waveform and follow the lunar day \citep{duennebier1974}. Later work on Apollo~17 data divided these signals into two main types. Sharp, strong events came from the descent stage of the lunar module as it warmed and cooled, and events with a gradual onset were a natural response to sunlight \citep{civilini2023}. A comparison of waveforms suggests that the lunar module also caused many of the repeating events, while most isolated events may be natural \citep{tamama2025}.
+
+Chandrayaan-3 landed in August 2023 and placed ILSA on the surface next to the lander. ILSA is a set of accelerometers built with micro-electro-mechanical technology \citep{ilsamanual}. Its team linked most of the recorded signals to mission activity, but some occurred when no robotic operation was under way \citep[as summarised by][]{onodera2025}. The event list released with the data marks \nUncListed{} signals as uncorrelated, which means that no known operation could be linked to them \citep{ilsanote}.
+
+\citet{onodera2025} screened the 97 candidates that they found in the public data. They compared the spectrum of each candidate with the spectra of rover, APXS and ChaSTE signals, and then compared its peaks with the known resonances of the lander and rover. Only three candidates had a dominant peak outside the known resonances, and the authors found no positive evidence for natural events. In contrast, a 2026 conference abstract attributes some ILSA events with a gradual onset to thermal moonquakes \citep{dey2026}. It gives no event list or test, and it was later withdrawn because it was not presented, so its claim cannot be checked here.
+
+Frequency alone has a limit as evidence. A structure that is struck rings at its own frequencies, whatever struck it. A resonance of the lander in a record therefore shows that the lander moved, but not why. This report adds three kinds of evidence that do not rely on frequency:
+\begin{enumerate}
+\item the state of the instrument, including its command log and sudden jumps in its output;
+\item the operation times of other payloads, used as independent clocks;
+\item the similarity of complete three-axis waveforms.
+\end{enumerate}
+The aim is a verdict for every event in the list, with a clear statement of what the public data cannot decide.
+
+\section{Data}
+
+\subsection{ILSA}
+The public archive holds 646 calibrated files, usually 15 minutes long, from 24 August to 4 September 2023. They contain 157.1 hours of data. A further 116 hours are lost in gaps between files. ILSA has a fine and a coarse sensor on each of three axes. I use only the fine sensor, as its users manual recommends \citep{ilsamanual}. It produces a sample every \SI{5}{\milli\second}, but the clock stamps time every \SI{8}{\milli\second}, so times repeat and have to be rebuilt. One file, starting on 4 September at 05:11 UTC, contains about twice the possible number of samples and is excluded. The first day, when ILSA was being deployed, is left out of the statistics.
+
+The Y and Z sensors were in high gain from 28 August to 29 and 30 August respectively. The manual also lists \nCommands{} times at which offset or gain commands were sent.
+
+\subsection{Event list}
+The event list has 238 rows, of which two are repeated, leaving \nListed{} events (Table~\ref{tab:catalog}). Only \nInData{} fall inside the public data. The other \nOutside{} do not appear in the raw archive either. Of these, 15 lie more than 30 minutes from any recorded sample, so they must have been identified from data that were not released.
+
+\begin{table}[htbp]
+\centering
+\caption{Events in the ILSA list, those inside the public data, and those where a signal is found. One ambiguous entry, marked uncorrelated but with the comment ``Rover Mobility'', is counted as rover mobility.}
+\label{tab:catalog}
+\begin{tabular}{lrrr}
+\toprule
+Class & Listed & With public data & Signal found \\
+\midrule
+Rover mobility & \nRoverListed & \nRoverData & \nRoverSeen \\
+APXS & \nApxsListed & \nApxsData & \nApxsSeen \\
+ChaSTE & \nChasteListed & \nChasteData & \nChasteSeen \\
+LP deployment & 1 & 1 & 0 \\
+Uncorrelated & \nUncListed & \nUncData & \nUncSeen \\
+\midrule
+Total & \nListed & \nInData & \nTotalSeen \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{catalog_data_coverage_and_gain}
+\caption{Recorded ILSA data (green) and the periods when the Y and Z sensors were in high gain (orange).}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Other payloads}
+Three archives provide operation times that are independent of ILSA:
+\begin{itemize}
+\item \textbf{APXS}, the X-ray spectrometer on the rover \citep{vadawale2024}: start and stop times of 28 sessions.
+\item \textbf{ChaSTE}, the thermal probe that was pushed into the soil \citep{renju2025}: times of 297 probe strokes.
+\item \textbf{LIBS}, the laser spectrometer on the rover: start times of 33 operations.
+\end{itemize}
+No log of rover drives or of other lander mechanisms is public.
+
+\section{Methods}
+
+\subsection{Preparing the data}
+Each file is split wherever the time step exceeds \SI{20}{\milli\second}. Samples within a block are spaced evenly between its first and last time and placed on a \SI{5}{\milli\second} grid. Single-sample glitches are replaced by a running median. The three axes are then filtered between 1 and \SI{80}{\hertz}. The strength of shaking is measured by the envelope
+\begin{equation}
+E(t)=\sqrt{\left\langle x^2+y^2+z^2\right\rangle_{0.5\,\mathrm{s}}},
+\end{equation}
+where the average runs over half a second.
+
+\subsection{Measuring and detecting signals}
+For each listed event, a signal is accepted if $E$ stays above four times the background for at least \SI{0.3}{\second}. The signal begins where $E$ first exceeds twice the background and ends when it has stayed below that level for \SI{2}{\second}. Duration, rise and decay time, signal-to-noise ratio (SNR), dominant frequency, spectral shape and the ratio of horizontal to vertical shaking (H/V) are recorded. The window ends \SI{240}{\second} after the listed time, so the duration of long drives is a lower limit.
+
+The same rule is applied to the whole mission without using the list. This is a relative of the standard short-term to long-term average trigger \citep{allen1978,withers1998}, with a running five-minute median as background. To find how often a match with the list arises by chance, the matching is repeated for 20{,}000 random recorded moments.
+
+\subsection{Instrument checks}
+A \emph{level step} is a jump in the one-second median of an axis that exceeds ten times the sample noise and \SI{0.05}{\milli\metre\per\second\squared}, with a steady level on both sides. A step passed through a high-pass filter looks like a short pulse, so it can be mistaken for an event. To separate the two, I measure how long the signal stays above four times the background between 10 and \SI{80}{\hertz}. Artificial steps of up to \SI{3}{\milli\metre\per\second\squared} added to quiet data stay above it for a median of at most \SI{0.6}{\second}. An event within \SI{5}{\second} of a step or command, with less than \SI{1}{\second} of shaking, is called an instrument effect.
+
+\subsection{Timing test}
+For each class and each payload clock, I count the share of events close to a logged operation. The expected share comes from 5{,}000 copies of the events shifted by a random amount. The shift is circular within the recorded time, so gaps and the clustering of events are kept. The $p$-value is the share of copies that match at least as well as the real events.
+
+The APXS archive gives session times but not the moment the sensor head moves. This is learned from the listed APXS events and then applied to all sessions. The APXS result is therefore partly a consistency check, but the learned times are independent of the uncorrelated events. The ChaSTE strokes are used as logged.
+
+\subsection{Waveform similarity}
+For every event with an SNR of at least \SI{20}{\decibel}, five seconds of the three-axis waveform $\mathbf{w}(t)$ are scaled to unit energy. The similarity of events $i$ and $j$ is
+\begin{equation}
+C_{ij}=\max_{|\tau|\le 1.5\,\mathrm{s}}\ \sum_{k\in\{x,y,z\}}\int w_{i,k}(t)\,w_{j,k}(t+\tau)\,\mathrm{d}t ,
+\end{equation}
+which is 1 for identical motion on all axes. It is computed between 1.5 and \SI{20}{\hertz}, and again between 10 and \SI{40}{\hertz}. The second band matters because two unrelated events can look alike if both make the same structure ring at a low frequency. Families are formed by average-linkage clustering at a similarity of 0.7. Pairs made of an uncorrelated event and a known source show how high $C$ gets when no source is shared.
+
+\section{Results}
+
+\subsection{The instrument produces many false signals}
+
+The detector finds \nDetections{} signals, which merge into \nEpisodes{} episodes. Of these, 127 are strong (SNR of at least \SI{20}{\decibel}), more than 15 minutes from any listed mission event, and absent from the list. They look like new events, but most are not. The \nCandCommand{} strongest, from 63 to \SI{86}{\decibel}, all lie within \SI{4}{\second} of a commanded offset or gain change. Of all 127, 104 show a level step, against 4 of 150 random moments.
+
+The whole mission contains \nSteps{} level steps after the first day: \nStepsX{} on X, \nStepsY{} on Y and \nStepsZ{} on Z. Their sizes are not spread smoothly but gather at a few values (Figure~\ref{fig:steps}). Only \nStepsCommand{} lie within two minutes of a logged command, so the rest happened without one. Fixed step sizes suggest an electronic cause. The fine sensor has an electronic offset correction that is applied by ground command and can also compensate for temperature drift \citep{john2020}, but the public documents do not say what caused the steps without a logged command. Glitches of instrumental origin were also a major concern for the InSight seismometer on Mars \citep{scholz2020}. A search for new events in ILSA data has to remove these steps first.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.85\linewidth]{audit_raw_step_example_4}\\[4pt]
+\includegraphics[width=.6\linewidth]{steps_size_z}
+\caption{Top: a level step in the raw Z data on 3 September 2023, with the sensor temperatures. Bottom: sizes of all level steps on the Z axis.}
+\label{fig:steps}
+\end{figure}
+
+\subsection{The detector recovers the list better than chance}
+
+A listed event can be matched to a detection by accident. With a wide window (from 90~s before to 180~s after the listed time), \nWideZeroRandom\% of random moments also have a match, so this window is not informative for weak signals. Within \SI{5}{\second}, only \nTightZeroRandom\% of random moments match, against \nTightZeroChaste\% of ChaSTE, \nTightZeroApxs\% of APXS, \nTightZeroRover\% of rover and \nTightZeroUnc\% of uncorrelated events (Figure~\ref{fig:chance}). Most listed events are thus confirmed independently, although many are weak: at \SI{20}{\decibel} only \nTightTwentyUnc\% of the uncorrelated events remain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{check_chance_matches}
+\caption{Share of listed events and of random moments with a detection within 5 seconds, for increasing SNR thresholds. The dashed line shows random moments in the wider 270~s window.}
+\label{fig:chance}
+\end{figure}
+
+\subsection{Known sources have clear signatures}
+
+Table~\ref{tab:signatures} lists typical properties. Rover drives are long, build up slowly and add power near 23 and \SI{44}{\hertz}. APXS signals last about ten seconds and are mostly horizontal. ChaSTE strokes are short and broadband. A random forest \citep{breiman2001} using nine shape properties separates the three sources with an accuracy of 0.94 when events from the same session are never split between training and testing.
+
+\begin{table}[htbp]
+\centering
+\caption{Median properties of events with a separate signal. Rover durations are lower limits.}
+\label{tab:signatures}
+\begin{tabular}{lrrrrr}
+\toprule
+Class & Duration (s) & Rise (s) & SNR (dB) & Dominant frequency (Hz) & H/V \\
+\midrule
+Rover mobility & \nRoverDur & \nRoverRise & \nRoverSnr & \nRoverFreq & \nRoverHv \\
+APXS & \nApxsDur & \nApxsRise & \nApxsSnr & \nApxsFreq & \nApxsHv \\
+ChaSTE & \nChasteDur & \nChasteRise & \nChasteSnr & \nChasteFreq & \nChasteHv \\
+Uncorrelated & \nUncDur & \nUncRise & \nUncSnr & \nUncFreq & \nUncHv \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The uncorrelated events start sharply and shake more vertically than any mission class, but their other properties cover a wide range. Many ring near \SI{3.5}{\hertz} or \SI{22.7}{\hertz} after the first impulse (Figure~\ref{fig:examples}). Of the 76 with a separate signal, \nNovel{} lie further from every known event than 95\% of known events lie from other sessions.
+
+I also tried to divide the uncorrelated events into groups with Gaussian mixture models, choosing the number of groups with the Bayesian information criterion \citep{schwarz1978}. The result is not reliable. A five-group model has \nParamsFive{} free parameters for 76 events, the preferred number changes with small changes to the model, and groups found in resampled data agree only moderately (adjusted Rand index \nAriFive). I therefore draw no conclusions from groups based on these properties.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.68\linewidth]{example_event_chaste}\\[2pt]
+\includegraphics[width=.68\linewidth]{example_event_apxs}\\[2pt]
+\includegraphics[width=.68\linewidth]{example_event_rover_mobility}\\[2pt]
+\includegraphics[width=.68\linewidth]{example_event_uncorrelated}
+\caption{One example of each class: ChaSTE, APXS, rover mobility and uncorrelated, from top to bottom. Upper panels show the filtered acceleration on three axes and lower panels the spectrogram of the vertical axis. The dashed line is the listed time.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Uncorrelated events do not follow the payload clocks}
+
+APXS signals occur at very regular times: \nApxsAfter{} minutes after a session starts or \nApxsBefore{} minutes before it ends (Figure~\ref{fig:apxs}). This is what one would expect if the arm that carries the sensor head moves down and up, although the archive does not say so directly.
+
+Table~\ref{tab:clocks} shows the timing test. Both controls work: all \nChasteData{} ChaSTE events lie within \SI{30}{\second} of a probe stroke, and \nClkApxsArmN{} of \nApxsData{} APXS events lie within two minutes of an arm time. The uncorrelated events show no significant link with any clock. With 95\% confidence, at most \nUpperArm\% of them can be APXS arm movements. A comparison with the listed rover starts gives no excess either (\nClkUncDriveN{} of \nUncData{} within five minutes, $p=\nClkUncDriveP$). That last test is weaker, because the list may not contain every drive.
+
+\begin{table}[htbp]
+\centering
+\caption{Share of events close to a logged operation, and the share expected by chance.}
+\label{tab:clocks}
+\begin{tabular}{llrrrr}
+\toprule
+Class & Clock & Matched & Observed (\%) & Chance (\%) & $p$ \\
+\midrule
+APXS & arm time, 2 min & \nClkApxsArmN{} of \nApxsData & \nClkApxsArmObs & \nClkApxsArmExp & \nClkApxsArmP \\
+ChaSTE & probe stroke, 30 s & \nClkChasteStrokeN{} of \nChasteData & \nClkChasteStrokeObs & \nClkChasteStrokeExp & \nClkChasteStrokeP \\
+\midrule
+Uncorrelated & APXS arm time, 2 min & \nClkUncArmN{} of \nUncData & \nClkUncArmObs & \nClkUncArmExp & \nClkUncArmP \\
+Uncorrelated & inside an APXS session & \nClkUncSessionN{} of \nUncData & \nClkUncSessionObs & \nClkUncSessionExp & \nClkUncSessionP \\
+Uncorrelated & ChaSTE stroke, 30 s & \nClkUncStrokeN{} of \nUncData & \nClkUncStrokeObs & \nClkUncStrokeExp & \nClkUncStrokeP \\
+Uncorrelated & LIBS operation, 15 min & \nClkUncLibsN{} of \nUncData & \nClkUncLibsObs & \nClkUncLibsExp & \nClkUncLibsP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.58\linewidth]{clock_apxs_session_timing}\\[4pt]
+\includegraphics[width=.8\linewidth]{clock_association}
+\caption{Top: time of APXS signals inside their sessions. Bottom: share of each class that follows each clock. Black marks show the share expected by chance.}
+\label{fig:apxs}
+\end{figure}
+
+\subsection{Some uncorrelated events repeat}
+
+Among \nSimLowUncPairs{} pairs of uncorrelated events, \nSimLowUncCount{} have a similarity of at least 0.8, with a maximum of \nSimLowUncMax. Among \nSimLowKnownPairs{} pairs of an uncorrelated event and a known source there is none, and the maximum is \nSimLowKnownMax{} (Figure~\ref{fig:pairs}).
+
+The similar events form two families. Family~F1 has \nFamOneN{} events between 25 and 27 August (Figure~\ref{fig:families}). Its median similarity is \nFamOneLow{} between 1.5 and \SI{20}{\hertz} and still \nFamOneHigh{} between 10 and \SI{40}{\hertz}. A shared low-frequency resonance cannot explain this, so F1 is very likely one source acting repeatedly. Its peak amplitudes differ by a factor of only \nFamOnePeak. One of the \nFamOneN{} events falls at an APXS arm time and the others do not.
+
+Family~F2 has \nFamTwoN{} events between 26 and 28 August. Its similarity falls from \nFamTwoLow{} to \nFamTwoHigh{} in the higher band. These events may share only the resonance of a structure and not a source.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.7\linewidth]{similarity_pairs}
+\caption{Waveform similarity for pairs of uncorrelated events (red) and for pairs of an uncorrelated event and a known source (blue). The dotted line marks 0.8.}
+\label{fig:pairs}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.85\linewidth]{similarity_family_f1}\\[4pt]
+\includegraphics[width=.85\linewidth]{similarity_family_f2}
+\caption{Vertical acceleration of the events in families F1 and F2, each scaled to its own maximum.}
+\label{fig:families}
+\end{figure}
+
+\subsection{The link with temperature is unclear}
+
+I compared \nTempEvents{} uncorrelated events, those with a signal and no level step nearby, with the sensor temperature. Their rate does not depend significantly on how fast the temperature changes (mean \nSlopeObs{} against \nSlopeExp{} \si{\degreeCelsius} per hour expected, $p=\nSlopeP$). Few occur when the sensor is hot: \nHotEvents{} events in \nHotHours{} hours above \SI{45}{\degreeCelsius}, or \nHotRate{} per hour, against \nCoolMin{} to \nCoolMax{} per hour in cooler ranges (Figure~\ref{fig:temperature}). Only \nHotObs\% of events fall in this range, where \nHotExp\% are expected ($p=\nHotP$). The limit of \SI{45}{\degreeCelsius} was chosen after looking at the data, so this value is only a guide.
+
+Almost all the hot data come from one period, 31 August to 2 September, when the rover was also very active and could hide weak events. The instrument also has electrical heaters \citep{john2020}, so its temperature does not simply follow the surface. The sources may also have settled in the days after landing. With less than one lunar day of data, these explanations cannot be separated.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{temperature_and_events}\\[4pt]
+\includegraphics[width=.6\linewidth]{temperature_event_rate}
+\caption{Top: sensor temperature and the uncorrelated events. Bottom: events per recorded hour in each temperature range, with counting errors.}
+\label{fig:temperature}
+\end{figure}
+
+\subsection{A verdict for every event}
+
+Figure~\ref{fig:verdict} combines the checks. Of the \nUncListed{} uncorrelated events, \nVerOut{} cannot be tested, \nVerNone{} show no signal in the fine sensor and \nVerSame{} share a signal with another entry. A further \nVerInstr{} are instrument effects. \nVerOperWord{} coincide with a logged operation, which is about what chance predicts. The remaining \nVerUnex{} are unexplained, and \nUnexStrong{} of these have an SNR of at least \SI{20}{\decibel}. They are listed in Appendix~\ref{app:events}. For comparison, \nVerMission{} of the 122 events linked to a mission activity have a separate signal in the public data.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.75\linewidth]{verdict_uncorrelated}
+\caption{Verdicts for the uncorrelated events. ``Unexplained'' means that no logged operation or instrument effect was found, not that the event is natural.}
+\label{fig:verdict}
+\end{figure}
+
+\section{Discussion}
+
+\paragraph{Comparison with earlier work.} \citet{onodera2025} found no positive evidence for natural events, and neither do I. The timing results add a distinction. If most uncorrelated events were caused directly by the operation of APXS, ChaSTE or LIBS, they should cluster around those operations, and they do not. A link to the \emph{structure} of the lander or rover, which their frequency analysis supports, does not require a link to an \emph{operation}. The two results are compatible if a structure is excited by something other than a logged operation. The authors also suggest that a time difference between ILSA and the other instruments could hide a link to operations. For ChaSTE this is unlikely, because all \nChasteData{} of its events fall within \SI{30}{\second} of a logged stroke.
+
+The two event lists are almost the same. Both have \nUncListed{} entries, and 111 of them have identical times. One more entry differs only in its date (27 or 28 August). Two ChaSTE events of 2 September appear as uncorrelated in their table, while the archive names them as ChaSTE operations. This explains why they count 97 events in the public data and I count \nUncData{}. The three candidates that they could not link to a known resonance (25 August 20:33:58, 26 August 02:55:12 and 4 September 00:00:50) are also unexplained here. The second of them belongs to family F1.
+
+\paragraph{What could cause the repeating events?} A source that produces the same waveform for almost two days must stay in one place and act in one way. That rules out meteoroid impacts for F1. Two explanations remain:
+\begin{itemize}
+\item \textbf{A joint in the lander or in ILSA} that slips as parts expand and contract. This would explain the resonances, the sharp onsets and the absence of any link to payload operations.
+\item \textbf{A thermal crack or slope movement in the soil} close to ILSA, similar to an Apollo thermal moonquake.
+\end{itemize}
+Repeating waveforms do not decide between them, because both would repeat. The Apollo~17 results favour the first: there, many repeating events with a sharp onset were probably caused by the lunar module \citep{civilini2023,tamama2025}. The events of F1 also repeat and start sharply, and ILSA stood next to the lander. The data do not prove it. The thermal control of ILSA is another possible influence. It operated from 26 August 00:30 to 27 August 13:47 \citep{onodera2025}, and six of the eight F1 events fall in that period. The first two came before it, so thermal control alone cannot explain the family.
+
+\paragraph{Consequences for users of ILSA data.} The public list should not be used as a set of natural events. Users should remove level steps, check the command log, and test any timing or matching claim against random moments.
+
+\section{Limitations}
+\begin{itemize}
+\item ILSA is a single station beside the lander, so events cannot be located.
+\item There is no public log of rover drives or of lander mechanisms. Some unexplained events may be mission activity that is not documented.
+\item The thresholds and time windows were chosen while exploring the same data. The $p$-values are not corrected for the number of tests, and they are guides and not formal confirmations.
+\item Some step tests exceed the \SI{1}{\second} limit in noisy windows, so single verdicts near the limit are uncertain.
+\item Events weaker than four times the background are not detected, and their number depends on rover activity.
+\item The sensor temperature is not the temperature of the ground or of the lander structure.
+\end{itemize}
+
+\section{Conclusions}
+\begin{enumerate}
+\item Many strong signals in the ILSA data are instrumental. The \nCandCommand{} strongest signals missing from the list coincide with commanded changes, and there are \nSteps{} level steps in the mission.
+\item All ChaSTE events follow the logged probe strokes. Most APXS events fall at fixed times within their sessions, although these times were learned from the same events. The uncorrelated events follow none of the available clocks.
+\item At least one family of \nFamOneN{} uncorrelated events is very likely a repeating source, with very similar waveforms that are unlike any known mission source.
+\item Of \nUncListed{} uncorrelated events, \nVerUnex{} remain unexplained. None can be called a natural moonquake on this evidence.
+\end{enumerate}
+The full command history of the rover and lander, and the \nOutside{} listed events that are missing from the public archive, would allow a much stronger test.
+
+\section*{Data and code}
+The ILSA, APXS, ChaSTE and LIBS archives are distributed by the Indian Space Research Organisation through the Indian Space Science Data Centre \citep{pradan}. The code, the executed notebooks and the result files are available on GitHub:
+\begin{center}
+\url{https://github.com/Deveshu04/ILSA-Chandrayaan-3-Seismic-Events}
+\end{center}
+The numbers in the tables are read directly from the output of the notebooks. The repository also holds the event catalog with verdicts, the list of unexplained events and the catalog of level steps.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Unexplained events}
+\label{app:events}
+The identifier is the UTC start time in the ILSA list. ``Family'' refers to the repeating waveforms, and ``Step'' marks events within \SI{5}{\second} of a level step that also contain at least \SI{1}{\second} of real shaking.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{lrrrrrrcc}
+\toprule
+Event & Duration (s) & Rise (s) & SNR (dB) & Frequency (Hz) & H/V & Temp.\ (\si{\degreeCelsius}) & Family & Step \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{event_table}
+\end{longtable}
+\endgroup
+
+\end{document}
